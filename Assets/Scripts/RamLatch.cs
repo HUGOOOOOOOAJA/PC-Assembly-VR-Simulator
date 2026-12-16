@@ -50,7 +50,7 @@ public sealed class RamLatch : XRBaseInteractable
 
     public override bool IsHoverableBy(IXRHoverInteractor interactor)
     {
-        return base.IsHoverableBy(interactor) && HasMovingPart() &&
+        return base.IsHoverableBy(interactor) && HasMovingPart() && !IsOpen &&
             (m_Socket == null || !m_Socket.hasSelection) && IsNearHand(interactor);
     }
 
@@ -60,6 +60,8 @@ public sealed class RamLatch : XRBaseInteractable
             return false;
         if (IsSelected(interactor))
             return true;
+        if (IsOpen)
+            return false;
         return !isSelected && (m_Socket == null || !m_Socket.hasSelection) && IsNearHand(interactor);
     }
 

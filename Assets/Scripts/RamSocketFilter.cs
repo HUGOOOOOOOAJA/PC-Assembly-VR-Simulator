@@ -11,7 +11,6 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 public sealed class RamSocketFilter : MonoBehaviour, IXRHoverFilter, IXRSelectFilter
 {
     [SerializeField] XRGrabInteractable[] m_Modules = Array.Empty<XRGrabInteractable>();
-    [SerializeField, Range(0f, 45f)] float m_MaxAngle = 12f;
     [SerializeField] Vector3 m_PositionTolerance = new Vector3(0.02f, 0.0045f, 0.018f);
     [SerializeField, Min(0f)] float m_MaxSpeed = 0.4f;
     [SerializeField, Min(0f)] float m_MaxAngularSpeed = 2f;
@@ -86,7 +85,6 @@ public sealed class RamSocketFilter : MonoBehaviour, IXRHoverFilter, IXRSelectFi
         var offset = Quaternion.Inverse(target.rotation) * (source.position - target.position);
         return Mathf.Abs(offset.x) <= m_PositionTolerance.x &&
             Mathf.Abs(offset.y) <= m_PositionTolerance.y &&
-            Mathf.Abs(offset.z) <= m_PositionTolerance.z &&
-            Quaternion.Angle(source.rotation, target.rotation) <= m_MaxAngle;
+            Mathf.Abs(offset.z) <= m_PositionTolerance.z;
     }
 }
